@@ -1,14 +1,17 @@
 import jwt from "jsonwebtoken";
 
 const createJWT = (res, userId) => {
+  const isProduction = process.env.NODE_ENV === "production";
   const token = jwt.sign({ userId }, process.env.JWT_SECRET, {
     expiresIn: "1d",
   });
 
   res.cookie("token", token, {
     httpOnly: true,
-    secure: process.env.NODE_ENV !== "development", // Use secure cookies in production
-    sameSite: "none", // Prevent CSRF attacks
+    secure: isProduction,
+    // `SameSite=None` is only valid when the cookie is also Secure. Local
+    // HTTP development uses a same-site request, so Lax is appropriate.
+    sameSite: isProduction ? "none" : "lax",
     maxAge: 1 * 24 * 60 * 60 * 1000, // 1 days
   });
 };

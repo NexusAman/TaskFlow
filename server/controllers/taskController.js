@@ -80,7 +80,11 @@ const duplicateTask = asyncHandler(async (req, res) => {
 
     //alert users of the task
     let text = "New task has been assigned to you";
-    if (team.team?.length > 1) {
+    if (!task) {
+      return res.status(404).json({ status: false, message: "Task not found." });
+    }
+
+    if (task.team?.length > 1) {
       text = text + ` and ${task.team?.length - 1} others.`;
     }
 
@@ -98,27 +102,27 @@ const duplicateTask = asyncHandler(async (req, res) => {
       by: userId,
     };
 
+    const taskData = task.toObject();
+    delete taskData._id;
+    delete taskData.createdAt;
+    delete taskData.updatedAt;
+
     const newTask = await Task.create({
-      ...task,
+      ...taskData,
       title: "Duplicate - " + task.title,
+      activities: [activity],
     });
-
-    newTask.team = task.team;
-    newTask.subTasks = task.subTasks;
-    newTask.assets = task.assets;
-    newTask.links = task.links;
-    newTask.priority = task.priority;
-    newTask.stage = task.stage;
-    newTask.activities = activity;
-    newTask.description = task.description;
-
-    await newTask.save();
 
     await Notice.create({
       team: newTask.team,
       text,
       task: newTask._id,
     });
+
+    await User.updateMany(
+      { _id: { $in: newTask.team } },
+      { $addToSet: { tasks: newTask._id } }
+    );
 
     res
       .status(200)

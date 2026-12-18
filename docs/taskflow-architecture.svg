@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="1180" viewBox="0 0 1800 1180" role="img" aria-labelledby="title desc">
+  <title id="title">TaskFlow architecture</title>
+  <desc id="desc">A system architecture diagram for the TaskFlow MERN task manager.</desc>
+  <defs>
+    <style>
+      text{font-family:Inter,Segoe UI,Arial,sans-serif;fill:#172033}.title{font-size:34px;font-weight:700}.sub{font-size:16px;fill:#5f6b82}.h{font-size:20px;font-weight:700}.t{font-size:15px}.s{font-size:13px;fill:#526077}.cap{font-size:12px;font-weight:700;letter-spacing:1.4px;fill:#65728a}.box{stroke-width:2}.line{stroke:#5f6b82;stroke-width:2.4;fill:none;marker-end:url(#arrow)}.dash{stroke-dasharray:7 6}.tag{font-size:12px;font-weight:600;fill:#44516a}</style>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 0 L 10 5 L 0 10 z" fill="#5f6b82"/></marker>
+  </defs>
+  <rect width="1800" height="1180" fill="#f7f9fc"/>
+  <text x="70" y="66" class="title">TaskFlow — Full System Architecture</text>
+  <text x="70" y="96" class="sub">MERN task-management application • derived from the current source tree</text>
+
+  <!-- Actors -->
+  <text x="70" y="162" class="cap">ACTORS</text>
+  <rect x="70" y="184" width="210" height="112" rx="16" fill="#eef2ff" stroke="#7282d9" class="box"/>
+  <text x="94" y="225" class="h">Admin</text><text x="94" y="252" class="s">Manage team &amp; tasks</text><text x="94" y="274" class="s">Admin-only mutations</text>
+  <rect x="70" y="340" width="210" height="112" rx="16" fill="#eefbf6" stroke="#40a47a" class="box"/>
+  <text x="94" y="381" class="h">Team member</text><text x="94" y="408" class="s">View assigned tasks</text><text x="94" y="430" class="s">Update status &amp; activity</text>
+
+  <!-- Client -->
+  <text x="385" y="162" class="cap">WEB CLIENT • CLIENT/</text>
+  <rect x="385" y="184" width="465" height="596" rx="20" fill="#fff" stroke="#4d77d9" class="box"/>
+  <rect x="405" y="204" width="425" height="72" rx="12" fill="#eaf0ff"/>
+  <text x="427" y="236" class="h">React 18 + Vite</text><text x="427" y="260" class="s">BrowserRouter • Tailwind CSS • Headless UI • Sonner</text>
+  <rect x="405" y="300" width="202" height="175" rx="12" fill="#f7f9fe" stroke="#b6c5ea" class="box"/>
+  <text x="425" y="331" class="h">Views &amp; UI</text>
+  <text x="425" y="359" class="t">Dashboard / Tasks</text><text x="425" y="383" class="t">Task detail / Trash</text><text x="425" y="407" class="t">Team / Status / Login</text><text x="425" y="439" class="s">Task, user &amp; notification components</text>
+  <rect x="628" y="300" width="202" height="175" rx="12" fill="#f7f9fe" stroke="#b6c5ea" class="box"/>
+  <text x="648" y="331" class="h">Client state</text>
+  <text x="648" y="359" class="t">Redux store</text><text x="648" y="383" class="t">authSlice</text><text x="648" y="407" class="t">RTK Query apiSlice</text><text x="648" y="439" class="s">React Redux Provider</text>
+  <rect x="405" y="500" width="425" height="120" rx="12" fill="#f7f9fe" stroke="#b6c5ea" class="box"/>
+  <text x="425" y="532" class="h">API feature slices</text><text x="425" y="560" class="t">authApiSlice • userApiSlice • taskApiSlice</text><text x="425" y="588" class="s">fetchBaseQuery → http://localhost:8800/api • credentials: include</text>
+  <rect x="405" y="645" width="425" height="110" rx="12" fill="#fff9e8" stroke="#d9ad45" class="box"/>
+  <text x="425" y="677" class="h">Firebase initialization</text><text x="425" y="706" class="s">firebase/app initialized with VITE_APP_FIREBASE_API_KEY</text><text x="425" y="731" class="s">No Firebase service usage found in current source</text>
+
+  <!-- server -->
+  <text x="965" y="162" class="cap">APPLICATION API • SERVER/</text>
+  <rect x="965" y="184" width="580" height="596" rx="20" fill="#fff" stroke="#4d77d9" class="box"/>
+  <rect x="985" y="204" width="540" height="72" rx="12" fill="#eaf0ff"/>
+  <text x="1007" y="236" class="h">Node.js + Express</text><text x="1007" y="260" class="s">dotenv • CORS • JSON/body parsing • cookie-parser • error middleware</text>
+  <rect x="985" y="300" width="250" height="196" rx="12" fill="#f7f9fe" stroke="#b6c5ea" class="box"/>
+  <text x="1005" y="331" class="h">/api/user routes</text><text x="1005" y="360" class="t">Login • Register • Logout</text><text x="1005" y="385" class="t">Profile • Password</text><text x="1005" y="410" class="t">Team • Notifications</text><text x="1005" y="435" class="t">User status / activation / delete</text><text x="1005" y="467" class="s">Controllers: userController</text>
+  <rect x="1255" y="300" width="250" height="196" rx="12" fill="#f7f9fe" stroke="#b6c5ea" class="box"/>
+  <text x="1275" y="331" class="h">/api/task routes</text><text x="1275" y="360" class="t">Create • duplicate • update</text><text x="1275" y="385" class="t">List • detail • dashboard</text><text x="1275" y="410" class="t">Stages • subtasks • activity</text><text x="1275" y="435" class="t">Trash • restore • delete</text><text x="1275" y="467" class="s">Controllers: taskController</text>
+  <rect x="985" y="522" width="520" height="99" rx="12" fill="#fff2f4" stroke="#d87987" class="box"/>
+  <text x="1005" y="554" class="h">Authentication &amp; authorization middleware</text><text x="1005" y="582" class="t">JWT in HTTP-only cookie → protectRoute → req.user</text><text x="1005" y="606" class="s">isAdminRoute gates administration and task-management operations</text>
+  <rect x="985" y="645" width="520" height="110" rx="12" fill="#effbf5" stroke="#51a77e" class="box"/>
+  <text x="1005" y="677" class="h">Domain behavior</text><text x="1005" y="706" class="t">bcrypt password hashing • activity feed • team assignment • notices</text><text x="1005" y="731" class="s">JWT signing utility • Mongoose database connection</text>
+
+  <!-- Persistence -->
+  <text x="370" y="870" class="cap">PERSISTENCE • MONGODB ATLAS / MONGODB</text>
+  <rect x="370" y="892" width="1050" height="198" rx="20" fill="#fff" stroke="#40a47a" class="box"/>
+  <rect x="400" y="930" width="280" height="122" rx="12" fill="#effbf5" stroke="#86c9a9" class="box"/>
+  <text x="422" y="964" class="h">User collection</text><text x="422" y="992" class="t">identity, roles, active state</text><text x="422" y="1016" class="t">password hash, task references</text>
+  <rect x="755" y="930" width="280" height="122" rx="12" fill="#effbf5" stroke="#86c9a9" class="box"/>
+  <text x="777" y="964" class="h">Task collection</text><text x="777" y="992" class="t">team refs, stage, priority</text><text x="777" y="1016" class="t">subtasks, activity, assets, trash</text>
+  <rect x="1110" y="930" width="280" height="122" rx="12" fill="#effbf5" stroke="#86c9a9" class="box"/>
+  <text x="1132" y="964" class="h">Notice collection</text><text x="1132" y="992" class="t">task reference, team recipients</text><text x="1132" y="1016" class="t">text, per-user read state</text>
+
+  <!-- arrows -->
+  <path d="M280 240 H370" class="line"/><path d="M280 396 H370" class="line"/>
+  <path d="M850 560 H950" class="line"/><text x="866" y="542" class="tag">HTTPS/JSON + cookies</text>
+  <path d="M1255 780 V878" class="line"/><text x="1272" y="835" class="tag">Mongoose</text>
+  <path d="M910 1090 V1135 H75 V452" class="line dash"/><text x="215" y="1124" class="tag">persisted task and notification data returned through API</text>
+  <rect x="70" y="1122" width="1660" height="1" fill="#dce2ed"/>
+  <text x="70" y="1155" class="s">Legend: solid arrows = active runtime requests/data access; dashed line = conceptual data returned to users. Firebase is configured but not linked to an active code path.</text>
+</svg>
